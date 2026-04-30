@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>701 Print & Design - Order Intake</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+  .header { background: #33006f; color: #fff; padding: 20px 30px; text-align: center; }
+  .header h1 { font-size: 24px; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.8; }
+  .container { max-width: 700px; margin: 20px auto; padding: 0 20px 40px; }
+  .section { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .section h2 { font-size: 16px; color: #33006f; margin-bottom: 16px; border-bottom: 2px solid #33006f; padding-bottom: 8px; }
+  .row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .row > .field { flex: 1; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #555; }
+  .field input, .field select, .field textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; font-family: Arial, sans-serif; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #33006f; box-shadow: 0 0 0 2px rgba(51,0,111,0.15); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .checkboxes { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .checkboxes label { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+  .checkboxes input[type="checkbox"] { width: 18px; height: 18px; accent-color: #33006f; }
+  .required::after { content: " *"; color: #c62828; }
+  .btn-row { display: flex; gap: 12px; margin-top: 20px; }
+  .btn { padding: 14px 28px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; flex: 1; text-align: center; }
+  .btn-primary { background: #33006f; color: #fff; }
+  .btn-primary:hover { background: #4a0099; }
+  .btn-secondary { background: #eee; color: #333; }
+  .btn-secondary:hover { background: #ddd; }
+  .error { border-color: #c62828 !important; }
+  @media (max-width: 600px) { .row { flex-direction: column; gap: 0; } .checkboxes { flex-direction: column; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="header"><h1>701 Print &amp; Design Co.</h1><p>Order Intake Form</p></div>
+<div class="container">
+  <div class="section"><h2>Customer Information</h2>
+    <div class="row"><div class="field"><label class="required" for="firstName">First Name</label><input type="text" id="firstName" placeholder="First name"></div><div class="field"><label class="required" for="lastName">Last Name</label><input type="text" id="lastName" placeholder="Last name"></div></div>
+    <div class="field"><label class="required" for="email">Email</label><input type="email" id="email" placeholder="customer@example.com"></div>
+    <div class="row"><div class="field"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="(701) 555-1234"></div><div class="field"><label for="company">Company</label><input type="text" id="company" placeholder="Company name (if applicable)"></div></div>
+  </div>
+  <div class="section"><h2>Order Details</h2>
+    <div class="row"><div class="field"><label class="required" for="product">Product Type</label><select id="product"><option value="">-- Select --</option><option>Business Cards</option><option>Banners / Signs</option><option>Apparel</option><option>Envelopes</option><option>Flyers / Postcards</option><option>Invitations</option><option>Mailings / Numbering</option><option>Stamps</option><option>Yard Signs</option><option>Posters / Large Format</option><option>Logo / Design Work</option><option>Other</option></select></div><div class="field"><label for="quantity">Quantity</label><input type="text" id="quantity" placeholder="e.g. 500"></div></div>
+    <div class="row"><div class="field"><label for="size">Size</label><input type="text" id="size" placeholder="e.g. 3.5 x 2, 24 x 36"></div><div class="field"><label for="deadline">Deadline</label><input type="date" id="deadline"></div></div>
+    <div class="field"><label for="notes">Notes / Special Instructions</label><textarea id="notes" placeholder="Colors, paper stock, finishing, special requests..."></textarea></div>
+    <div class="checkboxes"><label><input type="checkbox" id="hasArtwork"> Has artwork ready</label><label><input type="checkbox" id="needsDesign"> Needs design work</label><label><input type="checkbox" id="repeatOrder"> Repeat order</label></div>
+  </div>
+  <div class="section"><h2>Internal</h2>
+    <div class="row"><div class="field"><label class="required" for="takenBy">Taken By</label><select id="takenBy"><option value="">-- Select --</option><option>Levi</option><option>Codi</option><option>Kylie</option><option>Shastity</option><option>Lydia</option></select></div><div class="field"><label for="source">Order Source</label><select id="source"><option>Walk-in</option><option>Phone</option><option>Email</option><option>Calendly</option></select></div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="submitForm()">Open in Outlook &amp; Send</button><button class="btn btn-secondary" onclick="clearForm()">Clear Form</button></div>
+</div>
+<script>
+function submitForm(){document.querySelectorAll('.error').forEach(function(el){el.classList.remove('error')});var firstName=document.getElementById('firstName').value.trim();var lastName=document.getElementById('lastName').value.trim();var email=document.getElementById('email').value.trim();var product=document.getElementById('product').value;var takenBy=document.getElementById('takenBy').value;var valid=true;if(!firstName){document.getElementById('firstName').classList.add('error');valid=false}if(!lastName){document.getElementById('lastName').classList.add('error');valid=false}if(!email){document.getElementById('email').classList.add('error');valid=false}if(!product){document.getElementById('product').classList.add('error');valid=false}if(!takenBy){document.getElementById('takenBy').classList.add('error');valid=false}if(!valid){alert('Please fill in all required fields (marked with *).');return}var phone=document.getElementById('phone').value.trim();var company=document.getElementById('company').value.trim();var quantity=document.getElementById('quantity').value.trim();var size=document.getElementById('size').value.trim();var deadline=document.getElementById('deadline').value;var notes=document.getElementById('notes').value.trim();var source=document.getElementById('source').value;var hasArtwork=document.getElementById('hasArtwork').checked;var needsDesign=document.getElementById('needsDesign').checked;var repeatOrder=document.getElementById('repeatOrder').checked;var fullName=firstName+' '+lastName;var subject='701 Print - Order Intake: '+fullName+' - '+product;var body='Hi '+firstName+',\n\nThank you for your order with 701 Print & Design! Here are the details we have on file:\n\n--- ORDER DETAILS ---\nCustomer: '+fullName+'\n';if(company)body+='Company: '+company+'\n';body+='Email: '+email+'\n';if(phone)body+='Phone: '+phone+'\n';body+='Product: '+product+'\n';if(quantity)body+='Quantity: '+quantity+'\n';if(size)body+='Size: '+size+'\n';if(deadline)body+='Deadline: '+deadline+'\n';if(notes)body+='Notes: '+notes+'\n';body+='\n';var flags=[];if(hasArtwork)flags.push('Artwork provided');if(needsDesign)flags.push('Needs design work');if(repeatOrder)flags.push('Repeat order');if(flags.length)body+='Flags: '+flags.join(', ')+'\n\n';body+='--- NEXT STEPS ---\n';if(hasArtwork){body+='We have your artwork on file. We will review it and follow up with a quote and proof.\n'}else if(needsDesign){body+='Our design team will reach out to discuss your project. Please reply to this email with any reference images or ideas.\n'}else if(repeatOrder){body+='We will pull your previous order details and confirm everything before proceeding.\n'}else{body+='Please reply to this email with your artwork files attached (PDF, AI, EPS, or high-res PNG/JPG preferred).\n'}body+='\nWe will follow up with a quote during our next callback window (10 AM - 1 PM).\n\nThank you,\n701 Print & Design Co.\norders@701print.com\n\n--- INTERNAL ---\nTaken by: '+takenBy+'\nSource: '+source+'\nDate: '+new Date().toLocaleDateString()+'\n';var mailto='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.location.href=mailto}
+function clearForm(){document.querySelectorAll('input, textarea, select').forEach(function(el){if(el.type==='checkbox')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});document.querySelectorAll('.error').forEach(function(el){el.classList.remove('error')})}
+</script>
+</body>
+</html>
