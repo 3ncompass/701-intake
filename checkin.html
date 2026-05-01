@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>701 Print & Design Co. - Pickup Check-In</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f0e8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header {
+    background: #1a0a2e;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+  }
+  .header h1 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .header h1 span { color: #4ade80; }
+  .container {
+    max-width: 440px;
+    width: 100%;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .icon {
+    width: 80px;
+    height: 80px;
+    background: #1a0a2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .icon svg { width: 40px; height: 40px; fill: #4ade80; }
+  h2 {
+    color: #1a0a2e;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .subtitle {
+    color: #666;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .form-group {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    color: #1a0a2e;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    background: #fff;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #1a0a2e;
+  }
+  input.error { border-color: #e74c3c; }
+  .checkin-btn {
+    width: 100%;
+    padding: 18px;
+    background: #4ade80;
+    color: #1a0a2e;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .checkin-btn:hover { background: #3bca71; }
+  .checkin-btn:active { transform: scale(0.98); }
+  .checkin-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .success-screen .checkmark {
+    width: 80px;
+    height: 80px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .success-screen .checkmark svg { width: 40px; height: 40px; fill: #1a0a2e; }
+  .success-screen h2 { color: #1a0a2e; margin-bottom: 12px; }
+  .success-screen p { color: #666; font-size: 1rem; line-height: 1.5; }
+  .address {
+    margin-top: 30px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+    width: 100%;
+  }
+  .address p { color: #666; font-size: 0.85rem; }
+  .address a { color: #1a0a2e; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>701 <span>PRINT &amp; DESIGN</span> CO.</h1>
+</div>
+
+<div class="container" id="formScreen">
+  <div class="icon">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+    </svg>
+  </div>
+
+  <h2>Pickup Check-In</h2>
+  <p class="subtitle">Let us know you've arrived and we'll bring your order out.</p>
+
+  <form id="checkinForm" action="https://formsubmit.co/orders@701print.com" method="POST">
+    <input type="hidden" name="_subject" id="emailSubject" value="[PICKUP] Customer has arrived">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="successRedirect">
+    <input type="text" name="_honey" style="display:none">
+
+    <div class="form-group">
+      <label for="name">Your Name *</label>
+      <input type="text" id="name" name="Name" placeholder="First and last name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="orderInfo">Order or Appointment Info</label>
+      <input type="text" id="orderInfo" name="Order / Appointment Info" placeholder="Order #, appointment time, or description">
+    </div>
+
+    <input type="hidden" name="Checked In At" id="checkinTime">
+    <input type="hidden" name="_replyto" value="noreply@701print.com">
+
+    <button type="submit" class="checkin-btn" id="checkinBtn">
+      I'm Here - Ready for Pickup
+    </button>
+  </form>
+
+  <div class="address">
+    <p>701 Print &amp; Design Co.<br>
+    1214 10th St SE, Jamestown, ND 58401</p>
+  </div>
+</div>
+
+<div class="container success-screen" id="successScreen">
+  <div class="checkmark">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+    </svg>
+  </div>
+  <h2>You're Checked In!</h2>
+  <p>We've been notified that you've arrived. Someone will be out with your order shortly.</p>
+  <p style="margin-top: 12px; color: #999; font-size: 0.85rem;">Please stay near the entrance at<br>1214 10th St SE</p>
+</div>
+
+<script>
+  function updateTime() {
+    var now = new Date();
+    document.getElementById('checkinTime').value = now.toLocaleString('en-US', {
+      weekday: 'short', month: 'short', day: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    });
+  }
+  updateTime();
+
+  document.getElementById('name').addEventListener('input', function() {
+    var name = this.value.trim();
+    document.getElementById('emailSubject').value = name
+      ? '[PICKUP] ' + name + ' has arrived for pickup'
+      : '[PICKUP] Customer has arrived';
+  });
+
+  var currentUrl = window.location.href.split('?')[0];
+  document.getElementById('successRedirect').value = currentUrl + '?success=1';
+
+  if (window.location.search.includes('success=1')) {
+    document.getElementById('formScreen').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'flex';
+  }
+
+  document.getElementById('checkinForm').addEventListener('submit', function() {
+    updateTime();
+  });
+</script>
+
+</body>
+</html>
