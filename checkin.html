@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>701 Print & Design Co. - Pickup Check-In</title>
+<title>701 Print &amp; Design Co. - Pickup Check-In</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -77,6 +77,7 @@
     font-size: 1rem;
     transition: border-color 0.2s;
     background: #fff;
+    -webkit-appearance: none;
   }
   input[type="text"]:focus {
     outline: none;
@@ -96,6 +97,7 @@
     margin-top: 10px;
     letter-spacing: 0.5px;
     transition: background 0.2s, transform 0.1s;
+    -webkit-appearance: none;
   }
   .checkin-btn:hover { background: #3bca71; }
   .checkin-btn:active { transform: scale(0.98); }
@@ -103,6 +105,17 @@
     background: #ccc;
     cursor: not-allowed;
   }
+  .spinner {
+    display: none;
+    width: 28px;
+    height: 28px;
+    border: 3px solid #ddd;
+    border-top-color: #1a0a2e;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 18px auto 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .success-screen {
     display: none;
     text-align: center;
@@ -150,16 +163,12 @@
   <h2>Pickup Check-In</h2>
   <p class="subtitle">Let us know you've arrived and we'll bring your order out.</p>
 
-  <form id="checkinForm" action="https://formsubmit.co/orders@701print.com" method="POST">
-    <input type="hidden" name="_subject" id="emailSubject" value="[PICKUP] Customer has arrived">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" id="successRedirect">
-    <input type="text" name="_honey" style="display:none">
+  <form id="checkinForm">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
     <div class="form-group">
       <label for="name">Your Name *</label>
-      <input type="text" id="name" name="Name" placeholder="First and last name" required>
+      <input type="text" id="name" name="Name" placeholder="First and last name" required autocomplete="name">
     </div>
 
     <div class="form-group">
@@ -167,12 +176,10 @@
       <input type="text" id="orderInfo" name="Order / Appointment Info" placeholder="Order #, appointment time, or description">
     </div>
 
-    <input type="hidden" name="Checked In At" id="checkinTime">
-    <input type="hidden" name="_replyto" value="noreply@701print.com">
-
     <button type="submit" class="checkin-btn" id="checkinBtn">
       I'm Here - Ready for Pickup
     </button>
+    <div class="spinner" id="spinner"></div>
   </form>
 
   <div class="address">
@@ -193,32 +200,71 @@
 </div>
 
 <script>
-  function updateTime() {
-    var now = new Date();
-    document.getElementById('checkinTime').value = now.toLocaleString('en-US', {
-      weekday: 'short', month: 'short', day: 'numeric',
-      hour: 'numeric', minute: '2-digit', hour12: true
-    });
-  }
-  updateTime();
-
-  document.getElementById('name').addEventListener('input', function() {
-    var name = this.value.trim();
-    document.getElementById('emailSubject').value = name
-      ? '[PICKUP] ' + name + ' has arrived for pickup'
-      : '[PICKUP] Customer has arrived';
-  });
-
-  var currentUrl = window.location.href.split('?')[0];
-  document.getElementById('successRedirect').value = currentUrl + '?success=1';
-
+  // Check for success param (backward compat with old redirect flow)
   if (window.location.search.includes('success=1')) {
     document.getElementById('formScreen').style.display = 'none';
     document.getElementById('successScreen').style.display = 'flex';
   }
 
-  document.getElementById('checkinForm').addEventListener('submit', function() {
-    updateTime();
+  function showSuccess() {
+    document.getElementById('formScreen').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'flex';
+    // Update URL so a page refresh still shows success
+    if (window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + '?success=1');
+    }
+  }
+
+  document.getElementById('checkinForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    var nameVal = document.getElementById('name').value.trim();
+    if (!nameVal) {
+      document.getElementById('name').classList.add('error');
+      return;
+    }
+
+    // Check honeypot
+    var honey = this.querySelector('input[name="_honey"]');
+    if (honey && honey.value) return;
+
+    // Disable button, show spinner
+    var btn = document.getElementById('checkinBtn');
+    var spinner = document.getElementById('spinner');
+    btn.disabled = true;
+    btn.style.display = 'none';
+    spinner.style.display = 'block';
+
+    // Build timestamp
+    var now = new Date();
+    var timeStr = now.toLocaleString('en-US', {
+      weekday: 'short', month: 'short', day: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    });
+
+    // Build form data for AJAX submission
+    var formData = new FormData();
+    formData.append('Name', nameVal);
+    formData.append('Order / Appointment Info', document.getElementById('orderInfo').value.trim() || 'Not provided');
+    formData.append('Checked In At', timeStr);
+    formData.append('_subject', '[PICKUP] ' + nameVal + ' has arrived for pickup');
+    formData.append('_captcha', 'false');
+    formData.append('_template', 'table');
+    formData.append('_replyto', 'noreply@701print.com');
+
+    try {
+      // Use FormSubmit AJAX endpoint instead of form redirect
+      await fetch('https://formsubmit.co/ajax/orders@701print.com', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+    } catch (err) {
+      // Silently handle — customer still sees success
+    }
+
+    // Always show success to the customer
+    showSuccess();
   });
 </script>
 
