@@ -299,6 +299,10 @@
         <label for="awOrderDate">Order Date</label>
         <input type="date" id="awOrderDate">
       </div>
+      <div class="field">
+        <label for="awInHandsDate">In-Hands Date</label>
+        <input type="date" id="awInHandsDate">
+      </div>
     </div>
     <div class="field">
       <label>Delivery</label>
@@ -318,7 +322,7 @@
         <button type="button" class="aw-pay" data-pay="Cash">Cash</button>
         <button type="button" class="aw-pay" data-pay="Card">Card</button>
         <button type="button" class="aw-pay" data-pay="Check">Check</button>
-        <button type="button" class="aw-pay" data-pay="Square">Square</button>
+        <button type="button" class="aw-pay" data-pay="Paid at POS">Paid at POS</button>
         <button type="button" class="aw-pay" data-pay="Invoice / Pay Later">Invoice / Pay Later</button>
       </div>
     </div>
@@ -516,6 +520,8 @@ function clearForm() {
     else el.value = '';
   });
   document.querySelectorAll('.error').forEach(function(el) { el.classList.remove('error'); });
+  var inHands = document.getElementById('awInHandsDate');
+  if (inHands) inHands.value = '';
   if (window.ApparelWalkin) window.ApparelWalkin.reset();
   if (window.AW_AFTER_CLEAR) window.AW_AFTER_CLEAR();
 }
@@ -831,6 +837,8 @@ function clearForm() {
     lines.push('--- T-SHIRT WALK-IN ---');
     var od = (($('awOrderDate') || {}).value || '').trim();
     if (od) lines.push('Order date: ' + od);
+    var inHands = (($('awInHandsDate') || {}).value || '').trim();
+    if (inHands) lines.push('In-Hands Date: ' + inHands);
     var deadline = (($('deadline') || {}).value || '').trim();
     if (deadline) lines.push('Needed by: ' + deadline);
     var styles = selectedStyles();
@@ -1028,6 +1036,7 @@ function clearForm() {
     document.querySelectorAll('.aw-deliv').forEach(function (b) { b.classList.toggle('on', b.dataset.delivery === 'Local Pickup'); });
     ['awFrontNote', 'awBackNote', 'awGarmentNotes', 'awApplyColor', 'awAddress', 'awBoxLabel'].forEach(function (id) { if ($(id)) $(id).value = ''; });
     if ($('awOrderDate')) $('awOrderDate').value = todayISO();
+    if ($('awInHandsDate')) $('awInHandsDate').value = '';
     if ($('awAddressWrap')) $('awAddressWrap').hidden = true;
     if ($('awArtFile')) $('awArtFile').value = '';
     if ($('awArtFileName')) $('awArtFileName').textContent = '';
@@ -1047,6 +1056,11 @@ function clearForm() {
     buildChips();
     buildSizes();
     if ($('awOrderDate') && !$('awOrderDate').value) $('awOrderDate').value = todayISO();
+    if ($('awInHandsDate')) $('awInHandsDate').addEventListener('change', function () {
+      var deadline = $('deadline');
+      var inHands = $('awInHandsDate').value;
+      if (deadline && !deadline.value && /^[1-9]\d{3}-\d{2}-\d{2}$/.test(inHands)) deadline.value = inHands;
+    });
     renderStages();
     bindStage('front');
     bindStage('back');
@@ -1186,6 +1200,7 @@ function submitWalkin() {
   fd.append('Quantity', val('quantity') || 'Not provided');
   fd.append('Size', val('size') || 'Not provided');
   fd.append('Deadline', val('deadline') || 'Not provided');
+  fd.append('In-Hands Date', val('awInHandsDate') || 'Not provided');
   fd.append('Notes', val('notes') || 'Not provided');
   fd.append('Has artwork ready', checked('hasArtwork') ? 'Yes' : 'No');
   fd.append('Needs design work', checked('needsDesign') ? 'Yes' : 'No');
