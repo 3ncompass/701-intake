@@ -41,6 +41,81 @@
   .error { border-color: #c62828 !important; }
   .error-msg { color: #c62828; font-size: 12px; margin-top: 2px; display: none; }
   @media (max-width: 600px) { .row { flex-direction: column; gap: 0; } .checkboxes { flex-direction: column; gap: 8px; } }
+
+  /* APPAREL-WALKIN-2026-12-28 */
+  .container { max-width: 980px; }
+  #apparelSection[hidden] { display: none !important; }
+  .aw-sub { font-size: 14px; color: #33006f; margin: 18px 0 10px; font-weight: bold; }
+  .aw-sub:first-of-type { margin-top: 0; }
+  .aw-help { font-size: 12px; color: #666; margin: -4px 0 10px; }
+  .aw-diagrams { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .aw-side h3 { text-align: center; font-size: 13px; letter-spacing: 1px; margin-bottom: 8px; color: #333; }
+  .aw-stage {
+    position: relative; width: 100%; max-width: 340px; margin: 0 auto;
+    aspect-ratio: 220 / 250; background: #fafafa; border: 1px solid #e4e4e4; border-radius: 8px;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .aw-stage svg.aw-shirt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .aw-stage.aw-drop { outline: 3px dashed #33006f; outline-offset: -3px; }
+  .aw-box {
+    position: absolute; border: 2px dashed #33006f; background: rgba(51,0,111,0.06);
+    display: flex; align-items: center; justify-content: center; cursor: move;
+    touch-action: none; overflow: hidden; min-width: 28px; min-height: 22px;
+  }
+  .aw-box.aw-selected { border-style: solid; box-shadow: 0 0 0 2px rgba(51,0,111,0.25); }
+  .aw-box img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+  .aw-box .aw-label {
+    position: absolute; left: 2px; right: 2px; bottom: 1px; text-align: center;
+    font-size: 10px; font-weight: bold; color: #33006f; letter-spacing: 0.3px;
+    pointer-events: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .aw-box.aw-has-img .aw-label { background: rgba(255,255,255,0.75); }
+  .aw-box .aw-x {
+    position: absolute; top: 0; right: 0; width: 22px; height: 22px; border: none;
+    background: #33006f; color: #fff; font-size: 14px; line-height: 22px; cursor: pointer;
+    border-radius: 0 0 0 4px; padding: 0; z-index: 2;
+  }
+  .aw-box .aw-resize {
+    position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, #33006f 50%); z-index: 2; touch-action: none;
+  }
+  .aw-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+  .aw-tools button, .aw-chip, .aw-toggle, .aw-stylebtn, .aw-pay, .aw-deliv {
+    border: 1px solid #ccc; background: #fff; color: #333; border-radius: 6px;
+    padding: 8px 10px; font-size: 13px; cursor: pointer; font-family: Arial, sans-serif;
+  }
+  .aw-tools button { min-height: 40px; }
+  .aw-chip.on, .aw-pay.on, .aw-deliv.on, .aw-stylebtn.on {
+    background: #33006f; color: #fff; border-color: #33006f;
+  }
+  .aw-stylegrid { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .aw-stylebtn { width: 120px; min-height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .aw-stylebtn svg { width: 64px; height: 64px; }
+  .aw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .aw-chip, .aw-pay, .aw-deliv { min-height: 40px; padding: 8px 14px; border-radius: 999px; }
+  .aw-editrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-top: 10px; }
+  .aw-editrow .field { margin-bottom: 0; flex: 1; min-width: 160px; }
+  .aw-sizes { width: 100%; border-collapse: collapse; }
+  .aw-sizes th { text-align: left; font-size: 12px; color: #555; padding: 4px 6px; }
+  .aw-sizes td { padding: 4px 6px; border-top: 1px solid #eee; vertical-align: middle; }
+  .aw-sizes .aw-size-name { font-weight: bold; width: 72px; }
+  .aw-step { display: flex; align-items: center; gap: 4px; }
+  .aw-step button { width: 40px; height: 40px; border: 1px solid #ccc; background: #f7f7f7; border-radius: 6px; font-size: 20px; cursor: pointer; }
+  .aw-step input { width: 64px; height: 40px; text-align: center; padding: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+  .aw-sizes input.aw-color { height: 40px; }
+  .aw-group td { background: #f3eefb; font-weight: bold; color: #33006f; font-size: 12px; letter-spacing: 0.4px; }
+  .aw-total { margin-top: 8px; font-weight: bold; }
+  .aw-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .aw-actions button { min-height: 44px; }
+  .aw-success { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; background: #e8f5e9; color: #1b5e20; font-weight: bold; }
+  .aw-success.show { display: block; }
+  .aw-note-inline { font-size: 12px; color: #555; margin-top: 6px; }
+  @media (max-width: 720px) {
+    .aw-diagrams { grid-template-columns: 1fr; }
+    .aw-stylebtn { width: calc(33% - 8px); min-width: 96px; }
+  }
+
 </style>
 </head>
 <body>
@@ -88,7 +163,7 @@
         <label class="required" for="product">Product Type</label>
         <select id="product">
           <option value="">-- Select --</option>
-          <option>Apparel</option>
+          <option selected>Apparel</option>
                   <option>Banners / Signs</option>
                   <option>Business Cards</option>
                   <option>Envelopes</option>
@@ -128,6 +203,132 @@
     </div>
   </div>
 
+
+  <!-- APPAREL-WALKIN-2026-12-28 -->
+  <div class="section" id="apparelSection" hidden>
+    <h2>T-Shirt Walk-In</h2>
+
+    <div class="aw-sub">Front &amp; Back Placement</div>
+    <p class="aw-help">Add a LOGO HERE box, drag it into place, and resize it from the corner. Drop a logo image onto a box, or use Upload Logo.</p>
+    <div class="aw-diagrams">
+      <div class="aw-side">
+        <h3>FRONT</h3>
+        <div class="aw-stage" id="awStageFront" data-side="front"></div>
+        <div class="aw-tools">
+          <button type="button" data-add="front">+ Add Logo Box</button>
+          <button type="button" data-preset="left-chest">Left Chest</button>
+          <button type="button" data-preset="center-chest">Center Chest</button>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label for="awFrontNote">Front placement note</label>
+          <input type="text" id="awFrontNote" placeholder='e.g. 4 in left chest'>
+        </div>
+      </div>
+      <div class="aw-side">
+        <h3>BACK</h3>
+        <div class="aw-stage" id="awStageBack" data-side="back"></div>
+        <div class="aw-tools">
+          <button type="button" data-add="back">+ Add Logo Box</button>
+          <button type="button" data-preset="full-back">Full Back</button>
+          <button type="button" data-preset="upper-back">Upper Back</button>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label for="awBackNote">Back placement note</label>
+          <input type="text" id="awBackNote" placeholder='e.g. 11 in full back'>
+        </div>
+      </div>
+    </div>
+    <div class="aw-editrow" id="awSelectedBar" hidden>
+      <div class="field">
+        <label for="awBoxLabel">Selected box label</label>
+        <input type="text" id="awBoxLabel" placeholder="LOGO HERE">
+      </div>
+      <button type="button" class="btn btn-secondary" id="awUploadLogo" style="flex:0 0 auto; min-width:140px; padding:10px 14px;">Upload Logo</button>
+      <button type="button" class="btn btn-secondary" id="awRemoveBox" style="flex:0 0 auto; min-width:120px; padding:10px 14px;">Remove Box</button>
+      <input type="file" id="awLogoFile" accept="image/*" hidden>
+    </div>
+    <div class="aw-actions">
+      <button type="button" class="btn btn-secondary" id="awDownloadPng">Download Placement PNG</button>
+      
+    </div>
+
+    <div class="aw-sub">Garment Style</div>
+    <div class="aw-stylegrid" id="awStylePics">
+      <button type="button" class="aw-stylebtn" data-stylepic="Pocket" aria-pressed="false">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 12c4 8 20 8 24 0l16 8 6 16-12 6-4-8v40H22V34l-4 8-12-6 6-16z" fill="#fff" stroke="#222" stroke-width="2"/><rect x="44" y="34" width="12" height="12" fill="none" stroke="#222" stroke-width="2"/></svg>
+        Pocket
+      </button>
+      <button type="button" class="aw-stylebtn" data-stylepic="Short Sleeve" aria-pressed="false">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 12c4 8 20 8 24 0l16 8 6 16-12 6-4-8v40H22V34l-4 8-12-6 6-16z" fill="#fff" stroke="#222" stroke-width="2"/></svg>
+        Short Sleeve
+      </button>
+      <button type="button" class="aw-stylebtn" data-stylepic="Long Sleeve" aria-pressed="false">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 12c4 8 20 8 24 0l14 6 8 34-12 4-4-16v34H22V40l-4 16-12-4 8-34z" fill="#fff" stroke="#222" stroke-width="2"/></svg>
+        Long Sleeve
+      </button>
+    </div>
+    <div class="aw-chips" id="awStyleChips"></div>
+    <div class="field">
+      <label for="awGarmentNotes">Garment notes / style #</label>
+      <input type="text" id="awGarmentNotes" placeholder="e.g. PC54, DM130, G500">
+    </div>
+
+    <div class="aw-sub">Sizes &amp; Colors</div>
+    <div class="row">
+      <div class="field">
+        <label for="awApplyColor">Apply color to all sizes</label>
+        <input type="text" id="awApplyColor" placeholder="e.g. Black">
+      </div>
+      <div class="field" style="flex:0 0 auto; display:flex; align-items:flex-end;">
+        <button type="button" class="btn btn-secondary" id="awApplyColorBtn" style="min-width:140px; padding:10px 14px;">Apply Color</button>
+      </div>
+    </div>
+    <div class="aw-tools" style="justify-content:flex-start; margin-bottom:8px;">
+      <button type="button" class="aw-toggle" id="awInfantToggle" aria-expanded="false">Show infant sizes (0-3M to 12-24M)</button>
+      <button type="button" class="aw-toggle" id="awTallToggle" aria-expanded="false">Show talls &amp; one-size</button>
+    </div>
+    <table class="aw-sizes">
+      <thead><tr><th>Size</th><th>Qty</th><th>Color</th></tr></thead>
+      <tbody id="awSizeBody"></tbody>
+    </table>
+    <div class="aw-total" id="awTotal">Total pieces: 0</div>
+
+    <div class="aw-sub">Delivery &amp; Walk-In Details</div>
+    <div class="row">
+      <div class="field">
+        <label for="awOrderDate">Order Date</label>
+        <input type="date" id="awOrderDate">
+      </div>
+    </div>
+    <div class="field">
+      <label>Delivery</label>
+      <div class="aw-chips" id="awDelivery">
+        <button type="button" class="aw-deliv on" data-delivery="Local Pickup">Local Pickup</button>
+        <button type="button" class="aw-deliv" data-delivery="Local Drop-Off">Local Drop-Off</button>
+        <button type="button" class="aw-deliv" data-delivery="Shipping">Shipping</button>
+      </div>
+    </div>
+    <div class="field" id="awAddressWrap" hidden>
+      <label for="awAddress">Address</label>
+      <input type="text" id="awAddress" placeholder="Street, city, state, ZIP">
+    </div>
+    <div class="field">
+      <label>Payment (optional)</label>
+      <div class="aw-chips" id="awPayment">
+        <button type="button" class="aw-pay" data-pay="Cash">Cash</button>
+        <button type="button" class="aw-pay" data-pay="Card">Card</button>
+        <button type="button" class="aw-pay" data-pay="Check">Check</button>
+        <button type="button" class="aw-pay" data-pay="Square">Square</button>
+        <button type="button" class="aw-pay" data-pay="Invoice / Pay Later">Invoice / Pay Later</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="awArtFile">Art file (optional)</label>
+      <input type="file" id="awArtFile" accept="image/*,.pdf,.png,.jpg,.jpeg,.webp">
+      <div class="aw-note-inline" id="awArtFileName"></div>
+    </div>
+  </div>
+
   <!-- Internal -->
   <div class="section">
     <h2>Internal</h2>
@@ -150,6 +351,7 @@
           <option>Phone</option>
           <option>Email</option>
           <option>Calendly</option>
+          <option selected>Walk-in</option>
         </select>
       </div>
     </div>
@@ -157,7 +359,11 @@
 
   <!-- Buttons -->
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="submitMailto()">Open in Outlook<span class="btn-hint">Desktop app</span></button>
+    <button class="btn btn-primary" id="btnWalkinSubmit" onclick="submitWalkin()">Submit Walk-In Order<span class="btn-hint">Sends to the shop</span></button>
+  </div>
+  <div class="aw-success" id="awSubmitSuccess"></div>
+  <div class="btn-row">
+    <button class="btn btn-outlook" onclick="submitMailto()">Open in Outlook<span class="btn-hint">Desktop app</span></button>
     <button class="btn btn-outlook" onclick="submitOutlookWeb()">Open in Outlook Web<span class="btn-hint">Browser / WFH</span></button>
     <button class="btn btn-copy" onclick="submitCopy()">Copy to Clipboard<span class="btn-hint">Paste anywhere</span></button>
   </div>
@@ -248,6 +454,11 @@ function buildEmail() {
   body += 'Thank you,\n';
   body += '701 Print & Design Co.\n';
   body += 'orders@701print.com\n';
+  if (window.ApparelWalkin && window.ApparelWalkin.isApparel()) {
+    var apparelText = window.ApparelWalkin.summary();
+    if (apparelText) body += apparelText + '\n\n';
+  }
+
   body += '\n--- INTERNAL ---\n';
   body += 'Taken by: ' + takenBy + '\n';
   body += 'Source: ' + source + '\n';
@@ -305,8 +516,741 @@ function clearForm() {
     else el.value = '';
   });
   document.querySelectorAll('.error').forEach(function(el) { el.classList.remove('error'); });
+  if (window.ApparelWalkin) window.ApparelWalkin.reset();
+  if (window.AW_AFTER_CLEAR) window.AW_AFTER_CLEAR();
 }
 </script>
 
+<script>
+
+/* APPAREL-WALKIN-2026-12-28 */
+(function () {
+  var SIZE_GROUPS = [
+    { group: 'Youth', infant: true, sizes: ['0-3M', '3-6M', '6-12M', '12-24M'] },
+    { group: 'Youth', sizes: ['YS', 'YM', 'YL', 'YXL'] },
+    { group: 'Adult', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'] },
+    { group: 'Talls & One-Size', tall: true, sizes: ['LT', 'XLT', '2XLT', '3XLT', '4XLT', 'OSFA'] }
+  ];
+  var CHIPS = ['Unisex', 'Women', 'Youth', 'Sweatshirt', 'V-Neck', 'Short Sleeve', 'Long Sleeve', 'Pockets', '100% Cotton', 'Poly Blend'];
+  var boxes = [];
+  var nextId = 1;
+  var selectedId = null;
+  var delivery = 'Local Pickup';
+  var payment = '';
+  var stylePics = {};
+  var chips = {};
+  var showInfant = false;
+  var showTalls = false;
+  var drag = null;
+
+  function $(id) { return document.getElementById(id); }
+  function apparelOn() {
+    var p = $('product');
+    return !!(p && p.value === 'Apparel');
+  }
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function shirtSvg(side) {
+    var longSleeve = !!stylePics['Long Sleeve'] || !!chips['Long Sleeve'];
+    var pocket = side === 'front' && (!!stylePics['Pocket'] || !!chips['Pockets']);
+    var body;
+    if (longSleeve) {
+      body = 'M78 26 C88 48 132 48 142 26 L176 40 L206 150 L176 162 L160 96 L160 228 L60 228 L60 96 L44 162 L14 150 L44 40 Z';
+    } else {
+      body = 'M78 26 C88 48 132 48 142 26 L184 46 L208 96 L176 112 L164 88 L164 228 L56 228 L56 88 L44 112 L12 96 L36 46 Z';
+    }
+    var neck = side === 'back'
+      ? '<path d="M86 28 C96 40 124 40 134 28" fill="none" stroke="#222" stroke-width="3"/>'
+      : '<path d="M84 28 C92 50 128 50 136 28" fill="none" stroke="#222" stroke-width="3"/>';
+    var pk = pocket ? '<rect x="128" y="92" width="26" height="28" rx="2" fill="none" stroke="#222" stroke-width="2.5"/>' : '';
+    return '<svg class="aw-shirt" viewBox="0 0 220 250" aria-hidden="true"><path d="' + body + '" fill="#fff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>' + neck + pk + '</svg>';
+  }
+  function stage(side) { return side === 'front' ? $('awStageFront') : $('awStageBack'); }
+
+  function renderStages() {
+    ['front', 'back'].forEach(function (side) {
+      var el = stage(side);
+      if (!el) return;
+      el.innerHTML = shirtSvg(side);
+      boxes.filter(function (b) { return b.side === side; }).forEach(function (b) {
+        el.appendChild(boxEl(b));
+      });
+    });
+    var bar = $('awSelectedBar');
+    var sel = boxes.filter(function (b) { return b.id === selectedId; })[0];
+    if (bar) bar.hidden = !sel;
+    if (sel && $('awBoxLabel') && document.activeElement !== $('awBoxLabel')) $('awBoxLabel').value = sel.label || 'LOGO HERE';
+  }
+
+  function boxEl(b) {
+    var d = document.createElement('div');
+    d.className = 'aw-box' + (b.id === selectedId ? ' aw-selected' : '') + (b.image ? ' aw-has-img' : '');
+    d.dataset.id = String(b.id);
+    d.style.left = b.x + '%';
+    d.style.top = b.y + '%';
+    d.style.width = b.w + '%';
+    d.style.height = b.h + '%';
+    if (b.image) {
+      var img = document.createElement('img');
+      img.src = b.image;
+      img.alt = b.label || 'LOGO HERE';
+      d.appendChild(img);
+    }
+    var lab = document.createElement('div');
+    lab.className = 'aw-label';
+    lab.textContent = b.label || 'LOGO HERE';
+    d.appendChild(lab);
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'aw-x';
+    x.setAttribute('aria-label', 'Remove logo box');
+    x.textContent = '×';
+    d.appendChild(x);
+    var rz = document.createElement('div');
+    rz.className = 'aw-resize';
+    rz.setAttribute('aria-label', 'Resize logo box');
+    d.appendChild(rz);
+    return d;
+  }
+
+  function addBox(side, preset) {
+    var spec = { x: 38, y: 36, w: 24, h: 18 };
+    if (preset === 'left-chest') spec = { x: 54, y: 30, w: 16, h: 14 };
+    if (preset === 'center-chest') spec = { x: 36, y: 34, w: 28, h: 22 };
+    if (preset === 'full-back') spec = { x: 32, y: 34, w: 36, h: 32 };
+    if (preset === 'upper-back') spec = { x: 36, y: 24, w: 28, h: 16 };
+    var b = { id: nextId++, side: side, x: spec.x, y: spec.y, w: spec.w, h: spec.h, label: 'LOGO HERE', image: '', file: null };
+    boxes.push(b);
+    selectedId = b.id;
+    renderStages();
+  }
+  function removeBox(id) {
+    boxes = boxes.filter(function (b) { return b.id !== id; });
+    if (selectedId === id) selectedId = boxes.length ? boxes[boxes.length - 1].id : null;
+    renderStages();
+  }
+  function findBox(id) {
+    return boxes.filter(function (b) { return b.id === Number(id); })[0];
+  }
+
+  function readImage(file, cb) {
+    if (!file || !/^image\//.test(file.type || '')) return;
+    var r = new FileReader();
+    r.onload = function () { cb(String(r.result || ''), file); };
+    r.readAsDataURL(file);
+  }
+  function assignImage(box, file) {
+    readImage(file, function (url, f) {
+      box.image = url;
+      box.file = f;
+      selectedId = box.id;
+      renderStages();
+    });
+  }
+
+  function onPointerDown(e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('aw-x')) {
+      var bx = t.closest('.aw-box');
+      if (bx) removeBox(Number(bx.dataset.id));
+      e.preventDefault();
+      return;
+    }
+    var boxNode = t.closest ? t.closest('.aw-box') : null;
+    if (!boxNode) return;
+    var b = findBox(boxNode.dataset.id);
+    if (!b) return;
+    selectedId = b.id;
+    var st = stage(b.side);
+    var rect = st.getBoundingClientRect();
+    drag = {
+      id: b.id,
+      mode: (t.classList && t.classList.contains('aw-resize')) ? 'resize' : 'move',
+      startX: e.clientX,
+      startY: e.clientY,
+      ox: b.x, oy: b.y, ow: b.w, oh: b.h,
+      rw: rect.width, rh: rect.height
+    };
+    boxNode.setPointerCapture && boxNode.setPointerCapture(e.pointerId);
+    renderStages();
+    e.preventDefault();
+  }
+  function onPointerMove(e) {
+    if (!drag) return;
+    var b = findBox(drag.id);
+    if (!b) return;
+    var dx = ((e.clientX - drag.startX) / drag.rw) * 100;
+    var dy = ((e.clientY - drag.startY) / drag.rh) * 100;
+    if (drag.mode === 'move') {
+      b.x = Math.max(0, Math.min(100 - b.w, drag.ox + dx));
+      b.y = Math.max(0, Math.min(100 - b.h, drag.oy + dy));
+    } else {
+      b.w = Math.max(10, Math.min(100 - b.x, drag.ow + dx));
+      b.h = Math.max(8, Math.min(100 - b.y, drag.oh + dy));
+    }
+    var node = document.querySelector('.aw-box[data-id="' + b.id + '"]');
+    if (node) {
+      node.style.left = b.x + '%';
+      node.style.top = b.y + '%';
+      node.style.width = b.w + '%';
+      node.style.height = b.h + '%';
+    }
+    e.preventDefault();
+  }
+  function onPointerUp() { drag = null; }
+
+  function bindStage(side) {
+    var el = stage(side);
+    if (!el) return;
+    el.addEventListener('pointerdown', onPointerDown);
+    el.addEventListener('dragover', function (e) { e.preventDefault(); el.classList.add('aw-drop'); });
+    el.addEventListener('dragleave', function () { el.classList.remove('aw-drop'); });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('aw-drop');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      var boxNode = e.target.closest ? e.target.closest('.aw-box') : null;
+      var b = boxNode ? findBox(boxNode.dataset.id) : null;
+      if (!b) {
+        var sideBoxes = boxes.filter(function (x) { return x.side === side; });
+        b = sideBoxes.filter(function (x) { return x.id === selectedId; })[0] || sideBoxes[sideBoxes.length - 1];
+      }
+      if (!b) {
+        addBox(side);
+        b = findBox(selectedId);
+      }
+      if (b) assignImage(b, file);
+    });
+  }
+
+  function buildSizes() {
+    var body = $('awSizeBody');
+    if (!body) return;
+    body.innerHTML = '';
+    var lastGroup = '';
+    SIZE_GROUPS.forEach(function (g) {
+      if (g.group !== lastGroup) {
+        var gr = document.createElement('tr');
+        gr.className = 'aw-group';
+        gr.innerHTML = '<td colspan="3">' + g.group + '</td>';
+        if (g.tall) gr.dataset.tall = '1';
+        body.appendChild(gr);
+        lastGroup = g.group;
+      }
+      g.sizes.forEach(function (sz) {
+        var tr = document.createElement('tr');
+        tr.dataset.size = sz;
+        if (g.infant) tr.dataset.infant = '1';
+        if (g.tall) tr.dataset.tall = '1';
+        tr.innerHTML = '<td class="aw-size-name">' + sz + '</td>'
+          + '<td><div class="aw-step"><button type="button" data-step="-1" aria-label="Decrease ' + sz + '">−</button>'
+          + '<input type="number" min="0" inputmode="numeric" class="aw-qty" value="" placeholder="0">'
+          + '<button type="button" data-step="1" aria-label="Increase ' + sz + '">+</button></div></td>'
+          + '<td><input type="text" class="aw-color" placeholder="Color"></td>';
+        body.appendChild(tr);
+      });
+    });
+    applySizeVisibility();
+  }
+  function applySizeVisibility() {
+    document.querySelectorAll('#awSizeBody tr').forEach(function (tr) {
+      if (tr.dataset.infant) tr.hidden = !showInfant;
+      else if (tr.dataset.tall) tr.hidden = !showTalls;
+    });
+    var inf = $('awInfantToggle');
+    var tall = $('awTallToggle');
+    if (inf) { inf.textContent = showInfant ? 'Hide infant sizes' : 'Show infant sizes (0-3M to 12-24M)'; inf.setAttribute('aria-expanded', showInfant ? 'true' : 'false'); }
+    if (tall) { tall.textContent = showTalls ? 'Hide talls & one-size' : 'Show talls & one-size'; tall.setAttribute('aria-expanded', showTalls ? 'true' : 'false'); }
+  }
+  function sizeRows() {
+    var rows = [];
+    document.querySelectorAll('#awSizeBody tr[data-size]').forEach(function (tr) {
+      var qty = parseInt((tr.querySelector('.aw-qty') || {}).value, 10) || 0;
+      var color = ((tr.querySelector('.aw-color') || {}).value || '').trim();
+      rows.push({ size: tr.dataset.size, qty: qty, color: color });
+    });
+    return rows;
+  }
+  function totalPieces() {
+    return sizeRows().reduce(function (n, r) { return n + r.qty; }, 0);
+  }
+  function syncQuantity() {
+    var total = totalPieces();
+    var el = $('awTotal');
+    if (el) el.textContent = 'Total pieces: ' + total;
+    var q = $('quantity');
+    if (q && apparelOn() && total > 0) q.value = String(total);
+  }
+
+  function buildChips() {
+    var wrap = $('awStyleChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    CHIPS.forEach(function (name) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'aw-chip';
+      b.dataset.chip = name;
+      b.textContent = name;
+      wrap.appendChild(b);
+    });
+  }
+
+  function selectedStyles() {
+    var out = [];
+    ['Pocket', 'Short Sleeve', 'Long Sleeve'].forEach(function (n) { if (stylePics[n]) out.push(n); });
+    CHIPS.forEach(function (n) { if (chips[n] && out.indexOf(n) === -1) out.push(n); });
+    return out;
+  }
+
+  function placementLines() {
+    var lines = [];
+    ['front', 'back'].forEach(function (side) {
+      var sideBoxes = boxes.filter(function (b) { return b.side === side; });
+      var note = (($(side === 'front' ? 'awFrontNote' : 'awBackNote') || {}).value || '').trim();
+      if (!sideBoxes.length && !note) return;
+      lines.push(side === 'front' ? 'Front:' : 'Back:');
+      sideBoxes.forEach(function (b, i) {
+        lines.push('  ' + (i + 1) + '. ' + (b.label || 'LOGO HERE')
+          + ' at x ' + Math.round(b.x) + '%, y ' + Math.round(b.y) + '%, w ' + Math.round(b.w) + '%, h ' + Math.round(b.h) + '%'
+          + (b.image ? ', logo image yes' : ', logo image no'));
+      });
+      if (note) lines.push('  Note: ' + note);
+    });
+    return lines;
+  }
+
+  function apparelSummary() {
+    if (!apparelOn()) return '';
+    var lines = [];
+    lines.push('--- T-SHIRT WALK-IN ---');
+    var od = (($('awOrderDate') || {}).value || '').trim();
+    if (od) lines.push('Order date: ' + od);
+    var deadline = (($('deadline') || {}).value || '').trim();
+    if (deadline) lines.push('Needed by: ' + deadline);
+    var styles = selectedStyles();
+    if (styles.length) lines.push('Garment: ' + styles.join(', '));
+    var gn = (($('awGarmentNotes') || {}).value || '').trim();
+    if (gn) lines.push('Style #: ' + gn);
+    var rows = sizeRows().filter(function (r) { return r.qty > 0; });
+    if (rows.length) {
+      lines.push('Sizes:');
+      rows.forEach(function (r) {
+        lines.push('  ' + r.size + ': ' + r.qty + (r.color ? '  ' + r.color : ''));
+      });
+    }
+    var total = totalPieces();
+    if (total > 0) lines.push('Total pieces: ' + total);
+    lines.push('Delivery: ' + delivery);
+    var addr = (($('awAddress') || {}).value || '').trim();
+    if (addr && delivery !== 'Local Pickup') lines.push('Address: ' + addr);
+    if (payment) lines.push('Payment: ' + payment);
+    var place = placementLines();
+    if (place.length) {
+      lines.push('Logo placement:');
+      place.forEach(function (l) { lines.push(l); });
+    }
+    return lines.join('\n');
+  }
+
+  function hasPlacement() {
+    return boxes.length > 0;
+  }
+
+  function drawShirt(ctx, side, ox, oy, scale) {
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    var longSleeve = !!stylePics['Long Sleeve'] || !!chips['Long Sleeve'];
+    var pocket = side === 'front' && (!!stylePics['Pocket'] || !!chips['Pockets']);
+    ctx.beginPath();
+    if (longSleeve) {
+      ctx.moveTo(78, 26); ctx.bezierCurveTo(88, 48, 132, 48, 142, 26);
+      ctx.lineTo(176, 40); ctx.lineTo(206, 150); ctx.lineTo(176, 162); ctx.lineTo(160, 96);
+      ctx.lineTo(160, 228); ctx.lineTo(60, 228); ctx.lineTo(60, 96); ctx.lineTo(44, 162);
+      ctx.lineTo(14, 150); ctx.lineTo(44, 40); ctx.closePath();
+    } else {
+      ctx.moveTo(78, 26); ctx.bezierCurveTo(88, 48, 132, 48, 142, 26);
+      ctx.lineTo(184, 46); ctx.lineTo(208, 96); ctx.lineTo(176, 112); ctx.lineTo(164, 88);
+      ctx.lineTo(164, 228); ctx.lineTo(56, 228); ctx.lineTo(56, 88); ctx.lineTo(44, 112);
+      ctx.lineTo(12, 96); ctx.lineTo(36, 46); ctx.closePath();
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    if (side === 'back') { ctx.moveTo(86, 28); ctx.bezierCurveTo(96, 40, 124, 40, 134, 28); }
+    else { ctx.moveTo(84, 28); ctx.bezierCurveTo(92, 50, 128, 50, 136, 28); }
+    ctx.stroke();
+    if (pocket) ctx.strokeRect(128, 92, 26, 28);
+    ctx.restore();
+  }
+
+  function loadImg(src) {
+    return new Promise(function (resolve) {
+      if (!src) return resolve(null);
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  function renderPlacementPng() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1400;
+    canvas.height = 980;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#33006f';
+    ctx.font = 'bold 36px Arial';
+    ctx.fillText('701 Print & Design Co. — Shirt Placement', 40, 56);
+    ctx.fillStyle = '#333333';
+    ctx.font = '22px Arial';
+    var name = ((($('firstName') || {}).value || '') + ' ' + (($('lastName') || {}).value || '')).trim();
+    var summary = [];
+    if (name) summary.push(name);
+    var styles = selectedStyles();
+    if (styles.length) summary.push(styles.join(', '));
+    var total = totalPieces();
+    if (total) summary.push(total + ' pcs');
+    summary.push(delivery);
+    ctx.fillText(summary.join('  ·  '), 40, 92);
+
+    var scale = 2.4;
+    var shirtW = 220 * scale;
+    var shirtH = 250 * scale;
+    var fronts = [{ side: 'front', x: 80, label: 'FRONT' }, { side: 'back', x: 760, label: 'BACK' }];
+    var jobs = [];
+    fronts.forEach(function (f) {
+      ctx.fillStyle = '#33006f';
+      ctx.font = 'bold 26px Arial';
+      ctx.fillText(f.label, f.x + shirtW / 2 - 40, 140);
+      drawShirt(ctx, f.side, f.x, 160, scale);
+      boxes.filter(function (b) { return b.side === f.side; }).forEach(function (b) {
+        jobs.push({ b: b, x: f.x + (b.x / 100) * shirtW, y: 160 + (b.y / 100) * shirtH, w: (b.w / 100) * shirtW, h: (b.h / 100) * shirtH });
+      });
+    });
+    return Promise.all(jobs.map(function (j) { return loadImg(j.b.image); })).then(function (imgs) {
+      jobs.forEach(function (j, i) {
+        var img = imgs[i];
+        ctx.save();
+        ctx.strokeStyle = '#33006f';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(j.x, j.y, j.w, j.h);
+        ctx.setLineDash([]);
+        if (img) {
+          var pad = 6;
+          var availW = Math.max(1, j.w - pad * 2);
+          var availH = Math.max(1, j.h - pad * 2 - 16);
+          var ratio = Math.min(availW / img.width, availH / img.height);
+          var dw = img.width * ratio;
+          var dh = img.height * ratio;
+          ctx.drawImage(img, j.x + (j.w - dw) / 2, j.y + pad, dw, dh);
+        }
+        ctx.fillStyle = '#33006f';
+        ctx.font = 'bold 16px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(j.b.label || 'LOGO HERE', j.x + j.w / 2, j.y + j.h - 6, j.w - 8);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      });
+      var noteY = 160 + shirtH + 36;
+      ctx.fillStyle = '#333';
+      ctx.font = '20px Arial';
+      var fn = (($('awFrontNote') || {}).value || '').trim();
+      var bn = (($('awBackNote') || {}).value || '').trim();
+      if (fn) { ctx.fillText('Front note: ' + fn, 80, noteY); noteY += 28; }
+      if (bn) ctx.fillText('Back note: ' + bn, 80, noteY);
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) { resolve(blob); }, 'image/png');
+      });
+    });
+  }
+
+  function downloadPng() {
+    renderPlacementPng().then(function (blob) {
+      if (!blob) return;
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'shirt-placement.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    });
+  }
+
+  function logoFiles() {
+    var files = [];
+    boxes.forEach(function (b, i) {
+      if (b.file) files.push(b.file);
+    });
+    var art = $('awArtFile');
+    if (art && art.files && art.files[0]) files.push(art.files[0]);
+    return files;
+  }
+
+  function syncVisibility() {
+    var sec = $('apparelSection');
+    if (sec) sec.hidden = !apparelOn();
+    if (apparelOn()) document.body.classList.add('aw-apparel');
+    else document.body.classList.remove('aw-apparel');
+  }
+
+  function syncNeeded() {
+    var deadline = $('deadline');
+    if (!deadline) return;
+    var lab = document.querySelector('label[for="deadline"]');
+    if (lab && apparelOn()) lab.textContent = 'Needed By / Promise Date';
+    else if (lab) lab.textContent = 'Deadline';
+  }
+
+  function resetApparel() {
+    boxes = [];
+    selectedId = null;
+    delivery = 'Local Pickup';
+    payment = '';
+    stylePics = {};
+    chips = {};
+    showInfant = false;
+    showTalls = false;
+    document.querySelectorAll('.aw-stylebtn, .aw-chip, .aw-pay').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    document.querySelectorAll('.aw-deliv').forEach(function (b) { b.classList.toggle('on', b.dataset.delivery === 'Local Pickup'); });
+    ['awFrontNote', 'awBackNote', 'awGarmentNotes', 'awApplyColor', 'awAddress', 'awBoxLabel'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    if ($('awOrderDate')) $('awOrderDate').value = todayISO();
+    if ($('awAddressWrap')) $('awAddressWrap').hidden = true;
+    if ($('awArtFile')) $('awArtFile').value = '';
+    if ($('awArtFileName')) $('awArtFileName').textContent = '';
+    buildSizes();
+    renderStages();
+    syncQuantity();
+    syncVisibility();
+    syncNeeded();
+    var use = $('awUsePlacementThumb');
+    if (use) use.checked = false;
+    var ok = $('awSubmitSuccess');
+    if (ok) ok.classList.remove('show');
+  }
+
+  function init() {
+    if (!$('apparelSection')) return;
+    buildChips();
+    buildSizes();
+    if ($('awOrderDate') && !$('awOrderDate').value) $('awOrderDate').value = todayISO();
+    renderStages();
+    bindStage('front');
+    bindStage('back');
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    var product = $('product');
+    if (product) product.addEventListener('change', function () { syncVisibility(); syncNeeded(); });
+
+    document.querySelectorAll('[data-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () { addBox(btn.getAttribute('data-add')); });
+    });
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = btn.getAttribute('data-preset');
+        var side = (p === 'full-back' || p === 'upper-back') ? 'back' : 'front';
+        addBox(side, p);
+      });
+    });
+    if ($('awBoxLabel')) $('awBoxLabel').addEventListener('input', function () {
+      var b = findBox(selectedId);
+      if (!b) return;
+      b.label = $('awBoxLabel').value.trim() || 'LOGO HERE';
+      var node = document.querySelector('.aw-box[data-id="' + b.id + '"] .aw-label');
+      if (node) node.textContent = b.label;
+    });
+    if ($('awRemoveBox')) $('awRemoveBox').addEventListener('click', function () { if (selectedId) removeBox(selectedId); });
+    if ($('awUploadLogo')) $('awUploadLogo').addEventListener('click', function () { if ($('awLogoFile')) $('awLogoFile').click(); });
+    if ($('awLogoFile')) $('awLogoFile').addEventListener('change', function () {
+      var b = findBox(selectedId);
+      var f = $('awLogoFile').files && $('awLogoFile').files[0];
+      if (b && f) assignImage(b, f);
+      $('awLogoFile').value = '';
+    });
+    if ($('awDownloadPng')) $('awDownloadPng').addEventListener('click', downloadPng);
+
+    document.querySelectorAll('.aw-stylebtn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = btn.getAttribute('data-stylepic');
+        stylePics[n] = !stylePics[n];
+        btn.classList.toggle('on', !!stylePics[n]);
+        btn.setAttribute('aria-pressed', stylePics[n] ? 'true' : 'false');
+        renderStages();
+      });
+    });
+    $('awStyleChips').addEventListener('click', function (e) {
+      var btn = e.target.closest('.aw-chip');
+      if (!btn) return;
+      var n = btn.dataset.chip;
+      chips[n] = !chips[n];
+      btn.classList.toggle('on', !!chips[n]);
+      renderStages();
+    });
+    $('awSizeBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-step]');
+      if (!btn) return;
+      var input = btn.parentNode.querySelector('.aw-qty');
+      var v = parseInt(input.value, 10) || 0;
+      v = Math.max(0, v + Number(btn.getAttribute('data-step')));
+      input.value = v ? String(v) : '';
+      syncQuantity();
+    });
+    $('awSizeBody').addEventListener('input', function (e) {
+      if (e.target.classList.contains('aw-qty')) syncQuantity();
+    });
+    if ($('awApplyColorBtn')) $('awApplyColorBtn').addEventListener('click', function () {
+      var c = ($('awApplyColor').value || '').trim();
+      if (!c) return;
+      document.querySelectorAll('#awSizeBody .aw-color').forEach(function (inp) { inp.value = c; });
+    });
+    if ($('awInfantToggle')) $('awInfantToggle').addEventListener('click', function () { showInfant = !showInfant; applySizeVisibility(); });
+    if ($('awTallToggle')) $('awTallToggle').addEventListener('click', function () { showTalls = !showTalls; applySizeVisibility(); });
+    document.querySelectorAll('.aw-deliv').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        delivery = btn.dataset.delivery;
+        document.querySelectorAll('.aw-deliv').forEach(function (b) { b.classList.toggle('on', b === btn); });
+        if ($('awAddressWrap')) $('awAddressWrap').hidden = delivery === 'Local Pickup';
+      });
+    });
+    document.querySelectorAll('.aw-pay').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (payment === btn.dataset.pay) payment = '';
+        else payment = btn.dataset.pay;
+        document.querySelectorAll('.aw-pay').forEach(function (b) { b.classList.toggle('on', b.dataset.pay === payment); });
+      });
+    });
+    if ($('awArtFile')) $('awArtFile').addEventListener('change', function () {
+      var f = $('awArtFile').files && $('awArtFile').files[0];
+      if ($('awArtFileName')) $('awArtFileName').textContent = f ? f.name : '';
+    });
+
+    syncVisibility();
+    syncNeeded();
+  }
+
+  
+function AW_AFTER_CLEAR() {
+  var product = document.getElementById('product');
+  if (product) product.value = 'Apparel';
+  var source = document.getElementById('source');
+  if (source) source.value = 'Walk-in';
+  var sec = document.getElementById('apparelSection');
+  if (sec) sec.hidden = false;
+}
+window.AW_AFTER_CLEAR = AW_AFTER_CLEAR;
+window.submitWalkin = submitWalkin;
+
+function submitWalkin() {
+  var data = buildEmail();
+  if (!data) return;
+  var btn = document.getElementById('btnWalkinSubmit');
+  var success = document.getElementById('awSubmitSuccess');
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+  if (success) { success.classList.remove('show'); success.textContent = ''; }
+
+  var firstName = document.getElementById('firstName').value.trim();
+  var lastName = document.getElementById('lastName').value.trim();
+  var product = document.getElementById('product').value;
+  var fullName = (firstName + ' ' + lastName).trim();
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+  function checked(id) {
+    var el = document.getElementById(id);
+    return !!(el && el.checked);
+  }
+
+  var fd = new FormData();
+  fd.append('Customer', fullName);
+  fd.append('Email', val('email'));
+  fd.append('Phone', val('phone') || 'Not provided');
+  fd.append('Company', val('company') || 'Not provided');
+  fd.append('Product', product);
+  fd.append('Quantity', val('quantity') || 'Not provided');
+  fd.append('Size', val('size') || 'Not provided');
+  fd.append('Deadline', val('deadline') || 'Not provided');
+  fd.append('Notes', val('notes') || 'Not provided');
+  fd.append('Has artwork ready', checked('hasArtwork') ? 'Yes' : 'No');
+  fd.append('Needs design work', checked('needsDesign') ? 'Yes' : 'No');
+  fd.append('Repeat order', checked('repeatOrder') ? 'Yes' : 'No');
+  fd.append('Taken By', val('takenBy'));
+  fd.append('Source', val('source'));
+  var summary = (window.ApparelWalkin && window.ApparelWalkin.isApparel()) ? window.ApparelWalkin.summary() : '';
+  if (summary) fd.append('Apparel Summary', summary);
+  fd.append('_subject', '701 Print Walk-In: ' + fullName + ' - ' + product);
+  fd.append('_captcha', 'false');
+  fd.append('_template', 'table');
+  fd.append('_replyto', val('email'));
+
+  var wantsPng = window.ApparelWalkin && window.ApparelWalkin.isApparel() && window.ApparelWalkin.hasPlacement();
+  var pngPromise = wantsPng ? window.ApparelWalkin.renderPng() : Promise.resolve(null);
+
+  pngPromise.then(function (blob) {
+    var extras = [];
+    if (blob) extras.push(new File([blob], 'shirt-placement.png', { type: 'image/png' }));
+    if (window.ApparelWalkin) extras = extras.concat(window.ApparelWalkin.logoFiles());
+    var total = extras.reduce(function (n, f) { return n + (f.size || 0); }, 0);
+    var skipped = false;
+    if (total > 8 * 1024 * 1024) {
+      skipped = extras.length > 0;
+      fd.append('Attachments', 'Placement files were too large to attach. Download the placement PNG from the form.');
+    } else {
+      extras.forEach(function (f) { fd.append('attachment', f, f.name || 'attachment'); });
+    }
+    return fetch('https://formsubmit.co/ajax/orders@701print.com', {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.statusText || 'Submit failed');
+        return { skipped: skipped };
+      });
+    });
+  }).then(function (result) {
+    var msg = 'Walk-in order submitted to the shop.';
+    if (result && result.skipped) msg += ' The placement image was too large to attach. Use Download Placement PNG to save it.';
+    else if (wantsPng) msg += ' The shirt placement PNG was attached.';
+    if (success) { success.textContent = msg; success.classList.add('show'); }
+    if (typeof showToast === 'function') showToast('Walk-in order submitted.');
+  }).catch(function (err) {
+    alert('Could not submit the walk-in order: ' + err.message + '. You can still use Download Placement PNG, Outlook, or Copy to Clipboard.');
+  }).finally(function () {
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Submit Walk-In Order<span class="btn-hint">Sends to the shop</span>'; }
+  });
+}
+
+window.ApparelWalkin = {
+    summary: apparelSummary,
+    hasPlacement: hasPlacement,
+    renderPng: renderPlacementPng,
+    logoFiles: logoFiles,
+    reset: resetApparel,
+    isApparel: apparelOn,
+    download: downloadPng
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
 </body>
 </html>
